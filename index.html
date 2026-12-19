@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشوني</title>
+<meta name="claude:search" content="صفحة روابط بسيطة لمتجر الشوني فيها رقم إنستا باي مع زر نسخ، وأزرار تفتح صفحة فيسبوك وقناة تليجرام. شبيهة بصفحات Linktree.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6fa;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e5e7eb;--pay:#6d28d9;--fb:#1877f2;--tg:#229ed9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--text:#f1f3f8;--muted:#9aa3b2;--line:#2c313d}}
+:root[data-theme="dark"]{--bg:#12141a;--card:#1c1f28;--text:#f1f3f8;--muted:#9aa3b2;--line:#2c313d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:28px 16px}
+main{width:100%;max-width:440px}
+h1{text-align:center;font-size:24px;margin:0 0 4px}
+.sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.num{font-size:24px;font-weight:700;letter-spacing:1px;direction:ltr;text-align:center;color:var(--pay);margin:6px 0}
+.name{text-align:center;font-size:15px;margin-bottom:12px}
+button,a.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:600;color:#fff;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit}
+button{background:var(--pay)}
+a.pay{background:transparent;border:2px solid var(--pay);color:var(--pay);margin-top:8px}
+a.fb{background:var(--fb)}
+a.tg{background:var(--tg)}
+</style>
+</head>
+<body>
+<main>
+  <h1>الشوني</h1>
+  <p class="sub">تواصل معنا أو حوّل عن طريق إنستا باي</p>
+
+  <div class="card">
+    <div class="label">إنستا باي</div>
+    <div class="num" id="num">01063552421</div>
+    <div class="name">باسم: عبد الوهاب الشوني</div>
+    <button id="copy" type="button">نسخ الرقم</button>
+    <a class="btn pay" href="https://www.instapay.eg/" target="_blank" rel="noopener">فتح إنستا باي</a>
+  </div>
+
+  <a class="btn fb" href="https://www.facebook.com/Elshoy.store" target="_blank" rel="noopener" style="margin-bottom:12px">صفحتنا على فيسبوك</a>
+  <a class="btn tg" href="https://t.me/elshonyabdulwahap" target="_blank" rel="noopener">قناتنا على تليجرام</a>
+</main>
+<script>
+var b=document.getElementById('copy'),t='01063552421';
+function done(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ الرقم'},2000)}
+function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(e){b.textContent='اضغط مطولاً على الرقم لنسخه'}}
+b.onclick=function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}
+};
+</script>
+</body>
+</html>
